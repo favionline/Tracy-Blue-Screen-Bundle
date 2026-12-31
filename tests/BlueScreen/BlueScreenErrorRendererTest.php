@@ -40,7 +40,9 @@ class BlueScreenErrorRendererTest extends \PHPUnit\Framework\TestCase
 					return $e;
 				}
 			})(),
-			'message' => 'Notice: Undefined variable: foo',
+			'message' => PHP_VERSION_ID >= 80000
+				? 'Warning: Undefined variable $foo'
+				: 'Notice: Undefined variable: foo',
 		];
 	}
 
